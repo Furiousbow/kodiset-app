@@ -1,0 +1,473 @@
+.level-section {
+  /* Focused reading column like the reference level panel (min(720px, 100%)), fits desktop + phone. */
+  max-width: 780px;
+  padding-top: 1.75rem;
+  padding-bottom: 3.5rem;
+}
+
+.level-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  min-height: 44px;
+  margin-bottom: 1.25rem;
+}
+
+.level-context {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--card);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+}
+
+.level-context span {
+  overflow-wrap: anywhere;
+}
+
+.level-skip-btn {
+  min-height: 44px;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.level-skip-btn:hover:not(:disabled) {
+  color: var(--text);
+}
+
+.level-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  margin-bottom: 0.625rem;
+}
+
+.level-meta-left {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.75rem;
+  min-width: 0;
+}
+
+.level-group {
+  margin: 0;
+}
+
+.level-lang-chip {
+  padding: 0.1rem 0.55rem;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.level-step-count {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+/* 13-segment progress track: total is fixed at 13 segments forever. */
+.level-progress {
+  display: grid;
+  grid-template-columns: repeat(13, minmax(0, 1fr));
+  gap: 4px;
+  height: 6px;
+  margin-bottom: 1.75rem;
+}
+
+.level-progress-seg {
+  min-width: 0;
+  height: 6px;
+  border-radius: var(--radius-pill);
+  transition: background-color 0.2s ease;
+}
+
+.seg-reached {
+  background: var(--primary);
+}
+
+.seg-todo {
+  background: var(--border);
+}
+
+.seg-skipped {
+  background: transparent;
+  border: 1px solid var(--border);
+}
+
+.level-skip-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  margin: 0 0 1.25rem;
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--primary);
+  border-radius: var(--radius-sm);
+  background: var(--accent);
+  color: var(--text);
+  font-size: 0.875rem;
+  line-height: 1.55;
+}
+
+.level-skip-banner svg {
+  flex-shrink: 0;
+  margin-top: 0.15rem;
+  color: var(--on-accent);
+}
+
+.level-question {
+  margin: 0;
+  font-size: clamp(1.5rem, 3.4vw, 2.125rem);
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+  overflow-wrap: anywhere;
+}
+
+/* Hint lives in normal flow ABOVE every option/snippet with positive margins only.
+   It never uses negative margins, never renders after options, and never overlaps cards. */
+.level-hint-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  margin: 0.625rem 0 1.375rem;
+}
+
+.level-hint {
+  flex: 1 1 260px;
+  min-width: 0;
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+
+.level-selected-count {
+  flex-shrink: 0;
+  padding: 0.15rem 0.6rem;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.level-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin: 0 0 1rem;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid var(--primary);
+  border-radius: var(--radius-sm);
+  background: var(--accent);
+  color: var(--text);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.level-notice svg {
+  flex-shrink: 0;
+  margin-top: 0.15rem;
+  color: var(--on-accent);
+}
+
+.level-options {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.625rem;
+}
+
+@media (min-width: 601px) {
+  .level-options-two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.level-option-card {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  min-width: 0;
+  min-height: 60px;
+  padding: 0.875rem 1rem;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--card);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.level-option-card:hover {
+  border-color: var(--primary);
+}
+
+.level-option-card.is-selected {
+  border-color: var(--primary);
+  background: var(--accent);
+  color: var(--text);
+}
+
+.option-indicator {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border: 1.5px solid var(--border);
+  border-radius: 6px;
+  background: var(--card);
+  color: var(--on-primary);
+}
+
+.option-indicator-round {
+  border-radius: 50%;
+}
+
+.level-option-card.is-selected .option-indicator {
+  border-color: var(--primary);
+  background: var(--primary);
+}
+
+.level-option-card:not(.is-selected) .option-indicator-round {
+  background: var(--card);
+}
+
+.option-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--on-primary);
+}
+
+.option-label {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.option-side {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.125rem;
+  text-align: right;
+}
+
+.option-meta {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.option-selected-word {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--on-accent);
+  white-space: nowrap;
+}
+
+/* Bug code-reading step */
+.code-snippet {
+  max-width: 100%;
+  margin: 0 0 1.25rem;
+  padding: 1rem 1.125rem;
+  overflow-x: auto;
+  border: 1px solid #2a4537;
+  border-radius: var(--radius-md);
+  /* Calm dark code surface from Design.md dark background (#10231B) in both themes. */
+  background: #10231b;
+  color: #e8f1ea;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.7;
+  tab-size: 4;
+  -webkit-overflow-scrolling: touch;
+}
+
+.bug-note-label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.bug-note-input {
+  display: block;
+  width: 100%;
+  min-height: 72px;
+  margin: 0 0 1rem;
+  padding: 0.75rem 0.875rem;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--card);
+  color: var(--text);
+  font-family: var(--font-body);
+  /* 16px prevents iOS Safari auto-zoom when tapping the box. */
+  font-size: 1rem;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.bug-note-input::placeholder {
+  color: var(--text-muted);
+}
+
+.bug-note-input:focus-visible {
+  border-color: var(--primary);
+}
+
+.guide-toggle-btn {
+  margin-bottom: 1rem;
+}
+
+.bug-guide-box {
+  margin: 0 0 1.25rem;
+  padding: 1rem 1.125rem;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--primary);
+  border-radius: var(--radius-sm);
+  background: var(--card);
+}
+
+.bug-guide-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 0.5rem;
+  font-family: var(--font-heading);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.bug-guide-title svg {
+  color: var(--primary);
+  flex-shrink: 0;
+}
+
+.bug-guide-text {
+  margin: 0;
+  color: var(--text);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.bug-locked-note {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0.75rem 0.875rem;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.bug-locked-note svg {
+  flex-shrink: 0;
+}
+
+/* Back / Continue action bar */
+.level-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+}
+
+.level-actions .btn {
+  white-space: normal;
+  text-align: center;
+  min-height: 46px;
+}
+
+.level-footnote {
+  margin: 1.25rem 0 0;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.8125rem;
+}
+
+@media (max-width: 560px) {
+  .level-section {
+    padding-top: 1.25rem;
+    padding-bottom: 2.5rem;
+  }
+
+  .level-topbar {
+    margin-bottom: 1rem;
+  }
+
+  .level-progress {
+    gap: 3px;
+    margin-bottom: 1.375rem;
+  }
+
+  .level-hint-row {
+    margin: 0.5rem 0 1.125rem;
+  }
+
+  /* Stack full-width buttons on phones so long labels never squeeze or overflow. */
+  .level-actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.625rem;
+    margin-top: 1.5rem;
+  }
+
+  .level-actions .btn {
+    width: 100%;
+  }
+
+  .code-snippet {
+    padding: 0.875rem;
+    font-size: 0.75rem;
+    line-height: 1.65;
+  }
+
+  .guide-toggle-btn {
+    width: 100%;
+  }
+}
