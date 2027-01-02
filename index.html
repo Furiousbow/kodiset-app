@@ -3,11 +3,37 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231B7A4D'/%3E%3Cpath d='M11 8v13M21 11v3c0 3.3-2.7 6-6 6h-4' stroke='white' stroke-width='2.4' stroke-linecap='round' fill='none'/%3E%3Ccircle cx='11' cy='7' r='2.6' fill='white'/%3E%3Ccircle cx='21' cy='9' r='2.6' fill='white'/%3E%3Ccircle cx='11' cy='23' r='2.6' fill='white'/%3E%3C/svg%3E"
+    />
     <meta
       name="description"
       content="Kodiset — Contribute with a plan. Find one open-source issue that fits your level."
     />
     <title>Kodiset</title>
+
+    <!-- Apply saved/OS dark theme before first paint to avoid a bright flash. -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('kodiset-theme')
+          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
+          var isDark = saved === 'dark' || (saved !== 'light' && prefersDark)
+          document.documentElement.classList.toggle('dark', isDark)
+        } catch (error) {
+          // Storage blocked: default theme is fine until React takes over.
+        }
+      })()
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Rubik:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
   </head>
   <body>
     <div id="root"></div>

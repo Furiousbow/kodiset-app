@@ -1,0 +1,65 @@
+/* Design tokens from Obsidian note "Design.md".
+   Plain CSS variables: change --primary here and every button/link/badge updates. */
+
+:root {
+  color-scheme: light;
+
+  /* Typography */
+  --font-heading: 'Rubik', system-ui, sans-serif;
+  --font-body: 'IBM Plex Sans', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  /* Core colours from Design.md */
+  --bg: #F5F7F6; /* Light background */
+  --card: #FFFFFF; /* Card */
+  --border: #D5E0D8; /* Border */
+  --text: #1C2420; /* Text in light mode */
+  --text-muted: #5E6B64; /* Muted text */
+  --primary: #1B7A4D; /* Primary green */
+  --mint: #4FD08F; /* Mint highlight */
+  --taken-color: #B7791F; /* Taken / warning accent */
+  --danger-color: #B42318; /* Warning / error accent */
+
+  /* Derived light-mode colours (chosen to pass WCAG AA contrast) */
+  --on-primary: #FFFFFF;
+  --primary-hover: #16653F;
+  --accent: #E7F4EC;
+  --on-accent: #16653F;
+  --taken-bg: #FCF3E1;
+  --taken-text: #8A5A0B;
+  --danger-bg: #FCECEB;
+  --danger-text: #B42318;
+  --shadow-card: 0 1px 2px rgba(16, 35, 27, 0.04), 0 4px 16px rgba(16, 35, 27, 0.05);
+
+  /* Shape and layout */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-pill: 999px;
+  --container-max: 1160px;
+}
+
+.dark {
+  color-scheme: dark;
+
+  /* Core dark-mode colours from Design.md */
+  --bg: #10231B; /* Dark background */
+  --text: #E8F1EA; /* Text in dark mode */
+  --primary: #4FD08F; /* Mint highlight becomes primary in dark mode */
+  --mint: #4FD08F;
+
+  /* Derived dark-mode colours (chosen to pass WCAG AA contrast) */
+  --card: #172E23;
+  --border: #3A5647;
+  --text-muted: #A8B9AF;
+  --on-primary: #10231B;
+  --primary-hover: #69DCA3;
+  --accent: #1B3A2B;
+  --on-accent: #8CE8BA;
+  --taken-color: #F2C15C;
+  --taken-bg: #2E2A18;
+  --taken-text: #F2C15C;
+  --danger-color: #F38B80;
+  --danger-bg: #331E1C;
+  --danger-text: #F38B80;
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.2), 0 4px 16px rgba(0, 0, 0, 0.18);
+}
