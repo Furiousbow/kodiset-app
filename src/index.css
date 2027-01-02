@@ -80,6 +80,19 @@ code,
   color: var(--text-muted);
 }
 
+/* Visually hidden but readable by screen readers. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 .eyebrow {
   margin: 0 0 0.75rem;
   font-family: var(--font-mono);
@@ -150,6 +163,85 @@ code,
   gap: 0.25rem;
   font-size: 0.875rem;
   font-weight: 600;
+}
+
+/* Temporary level-result summary (replaced by Feature 05 Profile card). */
+.level-result-status {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+  color: var(--on-accent);
+  font-weight: 600;
+  font-size: 0.9375rem;
+}
+
+.level-result-status svg {
+  flex-shrink: 0;
+}
+
+.level-result-list {
+  margin: 1.25rem 0 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.level-result-row {
+  display: grid;
+  grid-template-columns: 140px minmax(0, 1fr);
+  gap: 0.5rem 1rem;
+  align-items: start;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.level-result-row dt {
+  color: var(--text-muted);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.level-result-row dd {
+  margin: 0;
+  font-size: 0.9375rem;
+  overflow-wrap: anywhere;
+}
+
+.level-badge {
+  display: inline-block;
+  padding: 0.05rem 0.45rem;
+  border-radius: var(--radius-sm);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.level-result-langs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.4rem;
+}
+
+.level-result-lang-name {
+  display: inline-block;
+  min-width: 92px;
+  margin-right: 0.5rem;
+  font-weight: 600;
+}
+
+@media (max-width: 560px) {
+  .level-result-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.25rem;
+  }
+
+  .level-result-lang-name {
+    min-width: 0;
+  }
 }
 
 @media (max-width: 640px) {
