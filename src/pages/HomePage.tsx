@@ -1,4 +1,4 @@
-import { useState, type ChangeEvent, type FormEvent } from 'react'
+import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from 'react'
 import { AlertCircle, ArrowRight, CircleHelp, FolderGit2, Lightbulb } from 'lucide-react'
 import { Button } from '../components/Button'
 import {
@@ -11,6 +11,8 @@ import './HomePage.css'
 
 interface HomePageProps {
   onAnalyze: (repo: RepoRef) => void
+  /** True only when returning home from a submitted repo — never on first page load. */
+  focusInputOnMount?: boolean
 }
 
 const EXAMPLES: RepoRef[] = [
@@ -26,10 +28,16 @@ const PROCESS_STEPS = [
   'Ask for the issue',
 ]
 
-export function HomePage({ onAnalyze }: HomePageProps) {
+export function HomePage({ onAnalyze, focusInputOnMount = false }: HomePageProps) {
   // Controlled form state: React state is the single source of truth for the input box.
   const [repoUrl, setRepoUrl] = useState('')
   const [error, setError] = useState('')
+  const inputRef = useRef<HTMLInputElement>(null)
+
+  // Restore keyboard focus to the input when the user returns home from another screen.
+  useEffect(() => {
+    if (focusInputOnMount) inputRef.current?.focus()
+  }, [focusInputOnMount])
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault() // stop browser page reload on form submit
@@ -78,6 +86,7 @@ export function HomePage({ onAnalyze }: HomePageProps) {
             <div className="repo-input-wrap">
               <FolderGit2 size={20} aria-hidden="true" />
               <input
+                ref={inputRef}
                 id="repo-url"
                 className="repo-input"
                 type="text"

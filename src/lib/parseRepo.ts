@@ -86,10 +86,13 @@ export function parseRepo(input: string): RepoRef | null {
   if (url.username || url.password) return null
 
   // Exact "owner/repo" path: extra segments (/issues, /tree/main) or missing repo -> null.
-  const segments = url.pathname.split('/').filter(Boolean)
-  if (segments.length !== 2) return null
+  // Interior empty segments (owner//repo, //owner/repo) are rejected rather than collapsed.
+  const cleanPath = url.pathname.replace(/\/+$/, '')
+  const parts = cleanPath.split('/') // ['', owner, repo] for a pathname starting with '/'
+  if (parts.length !== 3 || parts[0] !== '' || !parts[1] || !parts[2]) return null
 
-  const [owner, rawRepo] = segments
+  const owner = parts[1]
+  const rawRepo = parts[2]
   const repo = rawRepo.replace(/\.git$/i, '')
 
   if (!owner || !repo) return null

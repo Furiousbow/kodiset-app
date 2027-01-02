@@ -1,4 +1,5 @@
 .card {
+  min-width: 0;
   background: var(--card);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
@@ -14,6 +15,7 @@
   margin-bottom: 1rem;
   font-size: 1.25rem;
   font-weight: 600;
+  overflow-wrap: anywhere;
 }
 
 .card .eyebrow + .card-title {

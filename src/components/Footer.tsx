@@ -13,7 +13,7 @@ export function Footer() {
         </div>
 
         <nav className="footer-links" aria-label="Footer links">
-          <a href={REPO_URL} target="_blank" rel="noreferrer" className="footer-link">
+          <a href={REPO_URL} target="_blank" rel="noopener noreferrer" className="footer-link">
             GitHub repository <ArrowUpRight size={14} aria-hidden="true" />
           </a>
         </nav>
