@@ -44,6 +44,20 @@ describe('Card', () => {
     expect(html).not.toContain('<h2')
     expect(html).toContain('Plain body')
   })
+
+  it('defaults to <h2> but supports headingAs="h1" and a programmatic-focus titleRef', () => {
+    const defaultHtml = renderToStaticMarkup(<Card title="Default heading">Body</Card>)
+    expect(defaultHtml).toContain('<h2 class="card-title">Default heading</h2>')
+
+    const ref = { current: null }
+    const h1Html = renderToStaticMarkup(
+      <Card title="Page heading" headingAs="h1" titleRef={ref}>
+        Body
+      </Card>,
+    )
+    expect(h1Html).not.toContain('<h2')
+    expect(h1Html).toMatch(/<h1[^>]*tabindex="-1"[^>]*class="card-title"[^>]*>Page heading<\/h1>/)
+  })
 })
 
 describe('StatusBadge', () => {
@@ -87,7 +101,7 @@ describe('Footer', () => {
     const html = renderToStaticMarkup(<Footer />)
     expect(html).toContain('Team Clover')
     expect(html).toContain('href="https://github.com/Furiousbow/kodiset-app"')
-    expect(html).toContain('rel="noreferrer"')
+    expect(html).toContain('rel="noopener noreferrer"')
     expect(html).toContain('target="_blank"')
   })
 })
